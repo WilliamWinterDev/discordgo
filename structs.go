@@ -1387,6 +1387,8 @@ type Role struct {
 	// The hex color of this role.
 	Color int `json:"color"`
 
+	Colors RoleColors `json:"colors"`
+
 	// The position of this role in the guild's role hierarchy.
 	Position int `json:"position"`
 
@@ -1439,6 +1441,12 @@ func (r *Role) IconURL(size string) string {
 	return URL
 }
 
+type RoleColors struct {
+	PrimaryColor   *int `json:"primary_color,omitempty"`
+	SecondaryColor *int `json:"secondary_color,omitempty"`
+	TertiaryColor  *int `json:"tertiary_color,omitempty"`
+}
+
 // RoleParams represents the parameters needed to create or update a Role
 type RoleParams struct {
 	// The role's name
@@ -1456,7 +1464,8 @@ type RoleParams struct {
 	UnicodeEmoji *string `json:"unicode_emoji,omitempty"`
 	// The role's icon image encoded in base64.
 	// NOTE: can only be set if the guild has the ROLE_ICONS feature.
-	Icon *string `json:"icon,omitempty"`
+	Icon   *string     `json:"icon,omitempty"`
+	Colors *RoleColors `json:"colors,omitempty"`
 }
 
 // Roles are a collection of Role

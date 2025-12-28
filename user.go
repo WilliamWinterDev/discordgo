@@ -85,6 +85,9 @@ type User struct {
 	// Whether the user is a bot.
 	Bot bool `json:"bot"`
 
+	// The clan of the user.
+	Clan Clan `json:"clan"`
+
 	// The public flags on a user's account.
 	// This is a combination of bit masks; the presence of a certain flag can
 	// be checked by performing a bitwise AND between this int and the flag.
@@ -100,6 +103,13 @@ type User struct {
 	// The flags on a user's account.
 	// Only available when the request is authorized via a Bearer token.
 	Flags int `json:"flags"`
+}
+
+type Clan struct {
+	IdentityGuildID string `json:"identity_guild_id"`
+	IdentityEnabled bool   `json:"identity_enabled"`
+	Tag             string `json:"tag"`
+	Badge           string `json:"badge"`
 }
 
 // String returns a unique identifier of the form username#discriminator

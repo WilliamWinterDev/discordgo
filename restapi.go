@@ -188,6 +188,9 @@ func (s *Session) request(method, urlStr, contentType string, b []byte, bucketID
 	if bucketID == "" {
 		bucketID = strings.SplitN(urlStr, "?", 2)[0]
 	}
+
+	// slog.Debug("Request", "method", method, "url", urlStr, "contentType", contentType, "bucketID", bucketID, "sequence", sequence)
+
 	return s.RequestWithLockedBucket(method, urlStr, contentType, b, s.Ratelimiter.LockBucket(bucketID), sequence, options...)
 }
 
